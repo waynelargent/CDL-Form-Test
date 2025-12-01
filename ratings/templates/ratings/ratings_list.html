@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Pre-Trip Inspection Rating
+{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>
+            Pre-Trip Inspection Rating
+        </h1>  
+        {% for rating in ratings %}
+          <article class="post">
+            <h2>
+                {{ rating.student }} (rated by {{ rating.instructor }})
+            </h2>
+            <p>Date: {{ rating.rating_date }}</p>
+            <p>Training Hours Today: {{ rating.training_hours }}</p>
+            <p>Engine Compartment: {{ rating.engine }}</p>
+            <p>Brake Tests: {{ rating.brake_tests }}</p>
+            <p>Truck Side and Rear: {{ rating.truck_side }}</p>
+            <p>Instrctor Approval: {{ rating.instrctor_approval }}</p>
+          </article>
+        {% endfor %}
+    </section>
+{% endblock %}

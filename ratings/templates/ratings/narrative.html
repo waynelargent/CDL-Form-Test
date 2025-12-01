@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Daily Pad and Narrative
+{% endblock %}
+
+{% block content %}
+    <section>
+       <h1>Daily Pad and Narrative</h1>
+        <form class="form-with-validation" action="{% url 'ratings:narrative' %}" method="post" >
+            {% csrf_token %} 
+            {{ form }}
+            <button class="form-submit">Add Rating</button>
+        </form>
+    </section>
+{% endblock %}

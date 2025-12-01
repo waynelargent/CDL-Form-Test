@@ -1,0 +1,16 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Pre-Trip Inspection Rating
+{% endblock %}
+
+{% block content %}
+    <section>
+       <h1>Pre-Trip Inspection</h1>
+        <form class="form-with-validation" action="{% url 'ratings:pre-trip-inspect' %}" method="post" >
+            {% csrf_token %} 
+            {{ form }}
+            <button class="form-submit">Add Rating</button>
+        </form>
+    </section>
+{% endblock %}
